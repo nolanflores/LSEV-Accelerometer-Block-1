@@ -15,7 +15,6 @@ computes pitch and roll, and sends a 12-byte packet at 20 Hz over USB serial.
     src/                  implementations (accel_driver, filter, tilt, publisher)
     Makefile              build / upload / monitor through arduino-cli
     sketch.yaml           default board for arduino-cli
-    .vscode/tasks.json    the same targets as VS Code tasks
 
 This folder is an Arduino sketch, so its name must stay `accel_tilt` to match
 `accel_tilt.ino`. arduino-cli compiles `src/` recursively; the Makefile adds
