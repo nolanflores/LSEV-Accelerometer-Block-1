@@ -5,7 +5,7 @@ computes pitch and roll, and sends a 12-byte packet at 20 Hz over USB serial.
 
 ## Layout
 
-    accel_tilt.ino        main loop and validity checker
+    LSEV-Accelerometer-Block-1.ino  main loop and validity checker
     include/              headers
         config.h          range, rates, alpha, limits
         accel_driver.h    I2C register access, counts to g
@@ -16,9 +16,11 @@ computes pitch and roll, and sends a 12-byte packet at 20 Hz over USB serial.
     Makefile              build / upload / monitor through arduino-cli
     sketch.yaml           default board for arduino-cli
 
-This folder is an Arduino sketch, so its name must stay `accel_tilt` to match
-`accel_tilt.ino`. arduino-cli compiles `src/` recursively; the Makefile adds
-`include/` to the compiler search path.
+This repository is an Arduino sketch, so its folder name and main `.ino`
+filename must match. Cloning this repository creates the
+`LSEV-Accelerometer-Block-1` folder, which matches
+`LSEV-Accelerometer-Block-1.ino`. arduino-cli compiles `src/` recursively; the
+Makefile adds `include/` to the compiler search path.
 
 ## Wiring (ShillehTek manual, Arduino)
 
@@ -39,9 +41,12 @@ This folder is an Arduino sketch, so its name must stay `accel_tilt` to match
 ## Build and run
 
     make ports                      # find the serial port
-    make                            # compile
-    make upload PORT=/dev/ttyACM0   # compile and upload
-    make monitor PORT=/dev/ttyACM0  # 115200 baud
+    make                            # compile in binary mode (the default)
+    make binary                     # compile in binary mode
+    make compile                    # compile in text mode
+    make text PORT=<Your arduino serial port>    # compile and upload in text mode
+    make upload PORT=<Your arduino serial port>   # compile and upload in binary mode
+    make monitor PORT=<Your arduino serial port>  # 115200 baud
 
 Without make, run the arduino-cli commands shown in the Makefile directly.
 On Linux you may need to add your user to the `dialout` group.
@@ -49,5 +54,11 @@ Keep the project path free of spaces, or the include flag in the Makefile will n
 
 ## Serial modes
 
-Power-up is text mode. Type `B` in the monitor for binary packets, `T` to go back.
-Text mode prints `ms,seq,pitch_deg,roll_deg,valid` at 20 Hz and `SAMPLES_10S,<n>` every 10 s.
+Select the serial output format with the `binary` (default) or `text` Makefile
+target. The Makefile passes this selection to the compiler as
+`PUBLISHER_BINARY_MODE`. The `compile` target builds text mode in `build/text/`;
+the `text` target builds there and uploads it.
+Binary mode outputs only 12-byte packets at 20 Hz; text mode prints sequence,
+pitch, roll, and validity at 20 Hz, plus a completed sample count every
+10 seconds. The format cannot be switched over serial while the firmware is
+running.

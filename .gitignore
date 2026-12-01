@@ -1,5 +1,6 @@
 build/
 .vscode/
+test/
 *.hex
 *.elf
 *.o

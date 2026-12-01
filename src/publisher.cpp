@@ -3,27 +3,11 @@
 #include "config.h"
 #include "publisher.h"
 
-static bool binaryMode = false; // text mode at power-up
 static uint8_t seqNum = 0;
 
-void publisherBegin()
-{
+void publisherBegin(){
     Serial.begin(SERIAL_BAUD);
 }
-
-void publisherHandleCommands()
-{
-    while (Serial.available() > 0)
-    {
-        char c = (char)Serial.read();
-        if (c == 'B')
-            binaryMode = true;
-        else if (c == 'T')
-            binaryMode = false;
-    }
-}
-
-bool publisherIsBinary() { return binaryMode; }
 
 void publisherEncode(uint8_t out[12], uint8_t seq, uint32_t ms, float pitchDeg, float rollDeg, bool valid){
     int16_t pi = (int16_t)lroundf(pitchDeg * 100.0f);
@@ -45,25 +29,19 @@ void publisherEncode(uint8_t out[12], uint8_t seq, uint32_t ms, float pitchDeg, 
     out[11] = cs;
 }
 
-void publisherSend(float pitchDeg, float rollDeg, bool valid)
-{
-    if (binaryMode)
-    {
-        uint8_t p[PACKET_LEN];
-        publisherEncode(p, seqNum, millis(), pitchDeg, rollDeg, valid);
-        Serial.write(p, sizeof(p));
-    }
-    else
-    {
-        Serial.print(millis());
-        Serial.print(',');
-        Serial.print(seqNum);
-        Serial.print(',');
-        Serial.print(pitchDeg, 2);
-        Serial.print(',');
-        Serial.print(rollDeg, 2);
-        Serial.print(',');
-        Serial.println(valid ? 1 : 0);
-    }
+void publisherSend(float pitchDeg, float rollDeg, bool valid){
+#if PUBLISHER_BINARY_MODE
+    uint8_t p[PACKET_LEN];
+    publisherEncode(p, seqNum, millis(), pitchDeg, rollDeg, valid);
+    Serial.write(p, sizeof(p));
+#else
+    Serial.print(seqNum);
+    Serial.print('\t');
+    Serial.print(pitchDeg, 2);
+    Serial.print('\t');
+    Serial.print(rollDeg, 2);
+    Serial.print('\t');
+    Serial.println(valid ? "true" : "false");
+#endif
     seqNum++;
 }

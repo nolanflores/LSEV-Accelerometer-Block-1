@@ -4,6 +4,14 @@
 
 #include <stdint.h>
 
+#ifndef PUBLISHER_BINARY_MODE
+#define PUBLISHER_BINARY_MODE 1
+#endif
+
+#if PUBLISHER_BINARY_MODE != 0 && PUBLISHER_BINARY_MODE != 1
+#error "PUBLISHER_BINARY_MODE must be 0 (text) or 1 (binary)"
+#endif
+
 static const uint8_t  ADXL_ADDR      = 0x53;       // Sensor: ADXL345 I2C address
 static const uint8_t  DEVID_EXPECTED = 0xE5;       // Sensor: Expected device ID for the ADXL345
 static const uint32_t I2C_CLOCK_HZ   = 400000UL;   // Sensor: I2C bus clock rate (400 kHz)
@@ -18,7 +26,6 @@ static const uint8_t  OUT_DIV          = 5;        // Rates: Send one packet eve
 static const float   LSB_G   = 0.0039f;            // Acceleration represented by one raw count, in g/LSB
 static const int16_t SAT_POS = 1023;               // Maximum valid positive raw acceleration count
 static const int16_t SAT_NEG = -1024;              // Minimum valid negative raw acceleration count
-
 
 /* First-order low-pass filter. ALPHA is the fraction of each new sample used
  * in the filtered value; the remaining 1 - ALPHA retains the previous value.

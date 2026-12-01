@@ -2,14 +2,16 @@
 #
 #   make core                      install the Arduino AVR board package (once)
 #   make ports                     list connected boards and serial ports
-#   make                           compile (same as make build)
+#   make                           compile in binary mode
+#   make compile                   compile in text mode
+#   make text PORT=/dev/ttyACM0    compile and upload in text mode
 #   make upload PORT=/dev/ttyACM0  compile and upload
 #   make monitor PORT=/dev/ttyACM0 serial monitor at 115200 baud
 #   make clean                     remove the build folder
 #
 # PORT examples: COM3 (Windows), /dev/ttyACM0 (Linux), /dev/cu.usbmodem1101 (macOS)
 #
-# This folder is the sketch: its name must match accel_tilt.ino.
+# This folder is the sketch: its name must match LSEV-Accelerometer-Block-1.ino.
 # Headers live in include/ and sources in src/. arduino-cli compiles src/ on its
 # own; the include/ folder is added to the compiler search path below.
 
@@ -20,18 +22,27 @@ BAUD   ?= 115200
 PORT   ?=
 
 INCLUDE_DIR := $(CURDIR)/include
-EXTRA_FLAGS := -I$(INCLUDE_DIR)
+PUBLISHER_MODE_FLAG ?= -DPUBLISHER_BINARY_MODE=1
+EXTRA_FLAGS := -I$(INCLUDE_DIR) $(PUBLISHER_MODE_FLAG)
 
 CLI_BUILD_FLAGS = --fqbn $(FQBN) --build-path $(BUILD) --warnings more \
 	--build-property "compiler.cpp.extra_flags=$(EXTRA_FLAGS)" \
 	--build-property "compiler.c.extra_flags=$(EXTRA_FLAGS)"
 
-.PHONY: all build upload monitor ports core clean
+.PHONY: all build binary compile text upload monitor ports core clean
 
-all: build
+all: binary
+
+binary: build
 
 build:
 	$(CLI) compile $(CLI_BUILD_FLAGS) .
+
+compile:
+	$(MAKE) build BUILD=$(BUILD)/text PUBLISHER_MODE_FLAG=-DPUBLISHER_BINARY_MODE=0
+
+text:
+	$(MAKE) upload BUILD=$(BUILD)/text PUBLISHER_MODE_FLAG=-DPUBLISHER_BINARY_MODE=0
 
 upload: build
 	@test -n "$(PORT)" || { echo "Set PORT, for example: make upload PORT=/dev/ttyACM0"; exit 1; }
