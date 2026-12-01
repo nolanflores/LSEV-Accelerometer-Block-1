@@ -23,7 +23,7 @@ This folder is an Arduino sketch, so its name must stay `accel_tilt` to match
 ## Wiring (ShillehTek manual, Arduino)
 
 | ADXL345 | Uno |
-|---|---|
+| --- | --- |
 | 5V | 5V |
 | GND | GND |
 | SDA | A4 |
@@ -32,7 +32,7 @@ This folder is an Arduino sketch, so its name must stay `accel_tilt` to match
 
 ## Setup (once)
 
-1. Install arduino-cli: https://arduino.github.io/arduino-cli/latest/installation/
+1. [Install arduino-cli](https://arduino.github.io/arduino-cli/latest/installation/)
 2. Install GNU make (Linux and macOS have it; on Windows use MSYS2, Git Bash with make, or Chocolatey).
 3. `make core`
 
