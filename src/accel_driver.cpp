@@ -62,7 +62,7 @@ static bool readRegs(uint8_t reg, uint8_t *buf, uint8_t n){
 */
 
 
-void accelBegin(){
+void accelBegin(void){
     Wire.begin();
     Wire.setClock(I2C_CLOCK_HZ);
 #ifdef WIRE_HAS_TIMEOUT
@@ -76,7 +76,7 @@ bool accelProbe(uint8_t& devId){
 }
 
 
-bool accelConfigure(){
+bool accelConfigure(void){
     return writeReg(REG_BW_RATE, BW_RATE_100HZ) &&
            writeReg(REG_DATA_FORMAT, DATA_FORMAT_4G_FULL) &&
            writeReg(REG_POWER_CTL, POWER_CTL_MEASURE);

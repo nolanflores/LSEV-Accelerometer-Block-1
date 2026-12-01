@@ -28,7 +28,7 @@ bool accelProbe(uint8_t& devId);
  *
  * @return true if all register writes succeed; false otherwise.
  */
-bool accelConfigure();
+bool accelConfigure(void);
 
 /**
  * @brief Reads the raw X, Y, and Z acceleration values.
