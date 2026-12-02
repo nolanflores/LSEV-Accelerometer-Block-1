@@ -50,7 +50,7 @@ upload: build
 
 monitor:
 	@test -n "$(PORT)" || { echo "Set PORT, for example: make monitor PORT=/dev/ttyACM0"; exit 1; }
-	$(CLI) monitor -p $(PORT) -c baudrate=$(BAUD)
+	$(CLI) monitor -q -p $(PORT) -c baudrate=$(BAUD)
 
 ports:
 	$(CLI) board list

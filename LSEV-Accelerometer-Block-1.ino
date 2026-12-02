@@ -55,7 +55,7 @@ void setup(){
 
     filterReset(lp);
 #if !PUBLISHER_BINARY_MODE
-    Serial.println(F("seq\tpitch_deg\troll_deg\tvalid"));
+    Serial.println(F("seq\ttime\tpitch\troll\tvalid"));
 #endif
     lastTickUs = micros();
 #if !PUBLISHER_BINARY_MODE
@@ -63,8 +63,7 @@ void setup(){
 #endif
 }
 
-void loop()
-{
+void loop(){
     // run once every 10 ms (100 Hz)
     if((uint32_t)(micros() - lastTickUs) < SAMPLE_PERIOD_US)
         return;
