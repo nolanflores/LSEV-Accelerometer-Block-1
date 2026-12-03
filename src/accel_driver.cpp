@@ -37,7 +37,7 @@ static bool writeReg(uint8_t reg, uint8_t val){
  * @param n The number of registers to read.
  * @return true if all requested registers were read successfully; false otherwise.
  */
-static bool readRegs(uint8_t reg, uint8_t *buf, uint8_t n){
+static bool readRegs(uint8_t reg, uint8_t* buf, uint8_t n){
     Wire.beginTransmission(ADXL_ADDR);
     Wire.write(reg);
     if(Wire.endTransmission(false) != 0)

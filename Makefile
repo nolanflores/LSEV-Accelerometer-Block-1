@@ -4,12 +4,10 @@
 #   make ports                     list connected boards and serial ports
 #   make                           compile in binary mode
 #   make compile                   compile in text mode
-#   make text PORT=/dev/ttyACM0    compile and upload in text mode
-#   make upload PORT=/dev/ttyACM0  compile and upload
-#   make monitor PORT=/dev/ttyACM0 serial monitor at 115200 baud
+#   make text                      compile and upload in text mode
+#   make upload                    compile and upload
+#   make monitor                   serial monitor at 115200 baud
 #   make clean                     remove the build folder
-#
-# PORT examples: COM3 (Windows), /dev/ttyACM0 (Linux), /dev/cu.usbmodem1101 (macOS)
 #
 # This folder is the sketch: its name must match LSEV-Accelerometer-Block-1.ino.
 # Headers live in include/ and sources in src/. arduino-cli compiles src/ on its
@@ -19,7 +17,7 @@ CLI    ?= arduino-cli
 FQBN   ?= arduino:avr:uno
 BUILD  ?= build
 BAUD   ?= 115200
-PORT   ?=
+PORT   ?= /dev/ttyACM0
 
 INCLUDE_DIR := $(CURDIR)/include
 PUBLISHER_MODE_FLAG ?= -DPUBLISHER_BINARY_MODE=1
